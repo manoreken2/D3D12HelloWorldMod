@@ -1,0 +1,8 @@
+[submodule "HelloTextureMod/assets/glTF-Sample-Assets"]
+	path = HelloTextureMod/assets/glTF-Sample-Assets
+	url = https://github.com/KhronosGroup/glTF-Sample-Assets.git
+	shallow = true
+[submodule "HelloTextureMod/third_party/FidelityFX-FSR2"]
+	path = HelloTextureMod/third_party/FidelityFX-FSR2
+	url = https://github.com/GPUOpen-Effects/FidelityFX-FSR2.git
+	shallow = true
