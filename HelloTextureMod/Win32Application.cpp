@@ -62,23 +62,38 @@ int Win32Application::Run(DXSample* pSample, HINSTANCE hInstance, int nCmdShow)
     pSample->OnInit();
 
     ShowWindow(m_hwnd, nCmdShow);
+    UpdateWindow(m_hwnd);
 
-    // Main sample loop.
+    // Standard game loop: process messages, then update and render every frame.
     MSG msg = {};
-    while (msg.message != WM_QUIT)
+    bool running = true;
+    while (running)
     {
-        // Process any messages in the queue.
-        if (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+        while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
         {
+            if (msg.message == WM_QUIT)
+            {
+                running = false;
+                break;
+            }
+
             TranslateMessage(&msg);
             DispatchMessage(&msg);
         }
+
+        if (!running)
+        {
+            break;
+        }
+
+        pSample->OnUpdate();
+        pSample->OnRender();
     }
 
     pSample->OnDestroy();
 
-    // Return this part of the WM_QUIT message to Windows.
-    return static_cast<char>(msg.wParam);
+    // Return the wParam of the WM_QUIT message to Windows.
+    return static_cast<int>(msg.wParam);
 }
 
 // Main message handler for the sample.
@@ -111,12 +126,16 @@ LRESULT CALLBACK Win32Application::WindowProc(HWND hWnd, UINT message, WPARAM wP
         return 0;
 
     case WM_PAINT:
-        if (pSample)
         {
-            pSample->OnUpdate();
-            pSample->OnRender();
+            // Rendering is driven by the main game loop; just validate the paint region.
+            PAINTSTRUCT paint = {};
+            BeginPaint(hWnd, &paint);
+            EndPaint(hWnd, &paint);
         }
         return 0;
+
+    case WM_ERASEBKGND:
+        return 1;
 
     case WM_DESTROY:
         PostQuitMessage(0);

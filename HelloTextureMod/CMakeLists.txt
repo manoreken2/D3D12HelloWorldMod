@@ -31,6 +31,7 @@ add_executable(HelloTextureMod WIN32
     DXSample.cpp
     DXSample.h
     DXSampleHelper.h
+    Halton.h
     Main.cpp
     Win32Application.cpp
     Win32Application.h
@@ -74,10 +75,14 @@ target_link_libraries(HelloTextureMod PRIVATE
 # Compile shaders next to the executable (D3D12HelloTexture reads them from the exe directory).
 set(DXC_EXE "${DXC_PACKAGE_DIR}/bin/x64/dxc.exe")
 add_custom_command(TARGET HelloTextureMod POST_BUILD
-    COMMAND "${DXC_EXE}" -nologo -Tvs_6_0 -E"VSMain" -Zi -Qembed_debug
-            -Fo"$<TARGET_FILE_DIR:HelloTextureMod>/shaders_VSMain.cso" "${CMAKE_CURRENT_SOURCE_DIR}/shaders.hlsl"
-    COMMAND "${DXC_EXE}" -nologo -Tps_6_0 -E"PSMain" -Zi -Qembed_debug
-            -Fo"$<TARGET_FILE_DIR:HelloTextureMod>/shaders_PSMain.cso" "${CMAKE_CURRENT_SOURCE_DIR}/shaders.hlsl"
+    COMMAND "${DXC_EXE}" -nologo -Tvs_6_0 -E"SceneVS" -Zi -Qembed_debug
+            -Fo"$<TARGET_FILE_DIR:HelloTextureMod>/shaders_SceneVS.cso" "${CMAKE_CURRENT_SOURCE_DIR}/shaders.hlsl"
+    COMMAND "${DXC_EXE}" -nologo -Tps_6_0 -E"ScenePS" -Zi -Qembed_debug
+            -Fo"$<TARGET_FILE_DIR:HelloTextureMod>/shaders_ScenePS.cso" "${CMAKE_CURRENT_SOURCE_DIR}/shaders.hlsl"
+    COMMAND "${DXC_EXE}" -nologo -Tvs_6_0 -E"PresentVS" -Zi -Qembed_debug
+            -Fo"$<TARGET_FILE_DIR:HelloTextureMod>/shaders_PresentVS.cso" "${CMAKE_CURRENT_SOURCE_DIR}/shaders.hlsl"
+    COMMAND "${DXC_EXE}" -nologo -Tps_6_0 -E"PresentPS" -Zi -Qembed_debug
+            -Fo"$<TARGET_FILE_DIR:HelloTextureMod>/shaders_PresentPS.cso" "${CMAKE_CURRENT_SOURCE_DIR}/shaders.hlsl"
     COMMENT "Compiling shaders.hlsl"
 )
 
